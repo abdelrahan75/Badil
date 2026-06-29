@@ -714,7 +714,7 @@ namespace Badil.Infrastructure.Data.Migrations
 
                             b1.HasKey("CompanyId");
 
-                            b1.ToTable("GeoLocations");
+                            b1.ToTable("Companies");
 
                             b1.WithOwner()
                                 .HasForeignKey("CompanyId");

@@ -2,6 +2,7 @@
 using Badil.Application.Common.Interfaces;
 using Badil.Application.Common.Interfaces.Repositories;
 using Badil.Domain.Interfaces;
+using Badil.Infrastructure.Data;
 using Badil.Infrastructure.Repositories;
 using Badil.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
@@ -40,6 +41,9 @@ namespace Badil.Infrastructure
            services.AddHttpContextAccessor();
            services.AddScoped<ICurrentUserService, CurrentUserService>();
 
+
+            // Bind the interface to your actual EF Core DbContext class
+            services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
             return services;
         }
     }

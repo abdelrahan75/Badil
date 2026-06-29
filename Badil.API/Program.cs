@@ -91,8 +91,10 @@ namespace Badil.API
                 try
                 {
                     var context = services.GetRequiredService<AppDbContext>();
+                    var userManager = services.GetRequiredService<UserManager<Domain.Entity.AppUser>>();
                     context.Database.Migrate();
                     await Badil.Infrastructure.Seeding.DataSeeder.SeedSuperAdminAsync(services);
+                    await Badil.Infrastructure.Seeding.AppDbSeeder.SeedAsync(context, userManager);
                 }
                 catch (Exception ex)
                 {

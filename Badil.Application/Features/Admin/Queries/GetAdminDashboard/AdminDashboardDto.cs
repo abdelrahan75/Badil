@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,5 +10,7 @@ namespace Badil.Application.Features.Admin.Queries.GetAdminDashboard
     {
         public int TotalUsers { get; set; }
         public int TotalAdmins { get; set; }
+        public int ActiveDisputes { get; set; }
+        public int PendingVerifications { get; set; }
     }
 }
