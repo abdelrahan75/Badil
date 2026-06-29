@@ -51,6 +51,7 @@ CodeCoverage/
 # NUnit
 *.VisualState.xml
 TestResult.xml
+<<<<<<< HEAD
 nunit-*.xml
 
 # Visual Studio specific files/directories
@@ -58,3 +59,6 @@ nunit-*.xml
 *.user
 *.userosscache
 *.sln.docstates
+=======
+nunit-*.xml
+>>>>>>> e75aa8e1d62c2dc5bfde1483b5c9ba09d2c82811
