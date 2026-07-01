@@ -36,12 +36,12 @@ namespace Badil.Infrastructure.Services
                 await file.CopyToAsync(fileStream);
             }
 
-            return Path.Combine(folderName, uniqueFileName).Replace("\\", "/");
+            return "/" + Path.Combine(folderName, uniqueFileName).Replace("\\", "/");
         }
 
         public void DeleteFile(string filePath)
         {
-            string fullPath = Path.Combine(_webHostEnvironment.WebRootPath ?? "wwwroot", filePath);
+            string fullPath = Path.Combine(_webHostEnvironment.WebRootPath ?? "wwwroot", filePath.TrimStart('/'));
             if (File.Exists(fullPath))
             {
                 File.Delete(fullPath);

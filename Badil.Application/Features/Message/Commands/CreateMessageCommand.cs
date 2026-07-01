@@ -17,12 +17,14 @@ namespace Badil.Application.Features.Message.Commands
         private readonly IMessageRepository _repository;
         private readonly IMapper _mapper;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public CreateMessageCommandHandler(IMessageRepository repository, IMapper mapper, ICurrentUserService currentUserService)
+        public CreateMessageCommandHandler(IMessageRepository repository, IMapper mapper, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _mapper = mapper;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<MessageDto> Handle(CreateMessageCommand request, CancellationToken cancellationToken)
@@ -39,6 +41,7 @@ namespace Badil.Application.Features.Message.Commands
             };
 
             await _repository.AddAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return _mapper.Map<MessageDto>(entity);
         }

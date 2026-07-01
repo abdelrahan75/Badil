@@ -13,11 +13,13 @@ namespace Badil.Application.Features.Message.Commands
     {
         private readonly IMessageRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public DeleteMessageCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService)
+        public DeleteMessageCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(DeleteMessageCommand request, CancellationToken cancellationToken)
@@ -30,6 +32,7 @@ namespace Badil.Application.Features.Message.Commands
                 throw new UnauthorizedAccessException("You are not allowed to delete this message.");
 
             await _repository.DeleteAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

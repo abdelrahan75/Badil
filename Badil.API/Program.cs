@@ -17,7 +17,11 @@ namespace Badil.API
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddControllers()
-                .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<Program>());
+                .AddFluentValidation(fv => fv.RegisterValidatorsFromAssemblyContaining<Program>())
+                .AddJsonOptions(options => 
+                {
+                    options.JsonSerializerOptions.Converters.Add(new System.Text.Json.Serialization.JsonStringEnumConverter());
+                });
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
@@ -110,6 +114,7 @@ namespace Badil.API
                 app.UseSwaggerUI();
             }
 
+            app.UseStaticFiles();
             app.UseCors("AllowFrontend");
             app.UseHttpsRedirection();
             app.UseAuthentication();

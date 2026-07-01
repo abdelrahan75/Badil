@@ -16,12 +16,14 @@ namespace Badil.Application.Features.WasteListing.Commands
         private readonly IWasteListingRepository _repository;
         private readonly IFileService _fileService;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UploadWasteListingImageCommandHandler(IWasteListingRepository repository, IFileService fileService, ICurrentUserService currentUserService)
+        public UploadWasteListingImageCommandHandler(IWasteListingRepository repository, IFileService fileService, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _fileService = fileService;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<string> Handle(UploadWasteListingImageCommand request, CancellationToken cancellationToken)
@@ -35,6 +37,7 @@ namespace Badil.Application.Features.WasteListing.Commands
             var filePath = await _fileService.UploadFileAsync(request.File, "waste-images");
             listing.ImageUrls.Add(filePath);
             await _repository.UpdateAsync(listing, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
             return filePath;
         }
     }

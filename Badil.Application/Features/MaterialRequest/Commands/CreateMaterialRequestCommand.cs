@@ -18,12 +18,14 @@ namespace Badil.Application.Features.MaterialRequest.Commands
         private readonly IMaterialRequestRepository _repository;
         private readonly IMapper _mapper;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public CreateMaterialRequestCommandHandler(IMaterialRequestRepository repository, IMapper mapper, ICurrentUserService currentUserService)
+        public CreateMaterialRequestCommandHandler(IMaterialRequestRepository repository, IMapper mapper, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _mapper = mapper;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<MaterialRequestDto> Handle(CreateMaterialRequestCommand request, CancellationToken cancellationToken)
@@ -40,6 +42,7 @@ namespace Badil.Application.Features.MaterialRequest.Commands
             };
 
             await _repository.AddAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return _mapper.Map<MaterialRequestDto>(entity);
         }

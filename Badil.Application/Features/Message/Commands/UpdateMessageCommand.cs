@@ -14,11 +14,13 @@ namespace Badil.Application.Features.Message.Commands
     {
         private readonly IMessageRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateMessageCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService)
+        public UpdateMessageCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(UpdateMessageCommand request, CancellationToken cancellationToken)
@@ -33,6 +35,7 @@ namespace Badil.Application.Features.Message.Commands
             entity.IsRead = request.IsRead;
 
             await _repository.UpdateAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

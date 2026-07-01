@@ -13,11 +13,13 @@ namespace Badil.Application.Features.Message.Commands
     {
         private readonly IMessageRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public MarkMessageReadCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService)
+        public MarkMessageReadCommandHandler(IMessageRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(MarkMessageReadCommand request, CancellationToken cancellationToken)
@@ -29,6 +31,7 @@ namespace Badil.Application.Features.Message.Commands
                 throw new UnauthorizedAccessException("You cannot mark this message as read");
             message.IsRead = true;
             await _repository.UpdateAsync(message, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

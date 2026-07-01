@@ -21,12 +21,14 @@ namespace Badil.Application.Features.WasteListing.Commands
         private readonly IWasteListingRepository _repository;
         private readonly IMapper _mapper;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public CreateWasteListingCommandHandler(IWasteListingRepository repository, IMapper mapper, ICurrentUserService currentUserService)
+        public CreateWasteListingCommandHandler(IWasteListingRepository repository, IMapper mapper, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _mapper = mapper;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task<WasteListingDto> Handle(CreateWasteListingCommand request, CancellationToken cancellationToken)
@@ -48,6 +50,7 @@ namespace Badil.Application.Features.WasteListing.Commands
             };
 
             await _repository.AddAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return _mapper.Map<WasteListingDto>(entity);
         }

@@ -20,11 +20,13 @@ namespace Badil.Application.Features.WasteListing.Commands
     {
         private readonly IWasteListingRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateWasteListingCommandHandler(IWasteListingRepository repository, ICurrentUserService currentUserService)
+        public UpdateWasteListingCommandHandler(IWasteListingRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(UpdateWasteListingCommand request, CancellationToken cancellationToken)
@@ -44,6 +46,7 @@ namespace Badil.Application.Features.WasteListing.Commands
             entity.Status = request.Status;
 
             await _repository.UpdateAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

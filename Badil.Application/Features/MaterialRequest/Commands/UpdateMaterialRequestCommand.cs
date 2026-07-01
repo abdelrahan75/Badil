@@ -16,11 +16,13 @@ namespace Badil.Application.Features.MaterialRequest.Commands
     {
         private readonly IMaterialRequestRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public UpdateMaterialRequestCommandHandler(IMaterialRequestRepository repository, ICurrentUserService currentUserService)
+        public UpdateMaterialRequestCommandHandler(IMaterialRequestRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(UpdateMaterialRequestCommand request, CancellationToken cancellationToken)
@@ -37,6 +39,7 @@ namespace Badil.Application.Features.MaterialRequest.Commands
             entity.LocationPreferenceRadiusKm = request.LocationPreferenceRadiusKm;
 
             await _repository.UpdateAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

@@ -13,11 +13,13 @@ namespace Badil.Application.Features.MaterialRequest.Commands
     {
         private readonly IMaterialRequestRepository _repository;
         private readonly ICurrentUserService _currentUserService;
+        private readonly IUnitOfWork _unitOfWork;
 
-        public DeleteMaterialRequestCommandHandler(IMaterialRequestRepository repository, ICurrentUserService currentUserService)
+        public DeleteMaterialRequestCommandHandler(IMaterialRequestRepository repository, ICurrentUserService currentUserService, IUnitOfWork unitOfWork)
         {
             _repository = repository;
             _currentUserService = currentUserService;
+            _unitOfWork = unitOfWork;
         }
 
         public async Task Handle(DeleteMaterialRequestCommand request, CancellationToken cancellationToken)
@@ -30,6 +32,7 @@ namespace Badil.Application.Features.MaterialRequest.Commands
                 throw new UnauthorizedAccessException("You are not allowed to delete this request.");
 
             await _repository.DeleteAsync(entity, cancellationToken);
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
         }
     }
 }

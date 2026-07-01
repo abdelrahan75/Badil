@@ -46,6 +46,25 @@ namespace Badil.API.Controllers
             return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
 
+        [HttpPost("{id}/upload-document")]
+        public async Task<IActionResult> UploadDocument(Guid id, Microsoft.AspNetCore.Http.IFormFile file)
+        {
+            try
+            {
+                var command = new UploadVerificationDocumentCommand { RequestId = id, File = file };
+                var filePath = await _mediator.Send(command);
+                return Ok(new { url = filePath });
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(new { message = ex.Message });
+            }
+            catch (UnauthorizedAccessException ex)
+            {
+                return Forbid(ex.Message);
+            }
+        }
+
         [Authorize(Roles = "Admin,SuperAdmin")]
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(Guid id, [FromBody] UpdateVerificationRequestCommand command)
